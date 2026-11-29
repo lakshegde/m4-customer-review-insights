@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en" data-theme="paper"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M4 · Multimodal AI Systems · Practical Reference</title>
+<style>
+:root{color-scheme:light;--bg:#f4f0e6;--panel:#fbf8f1;--ink:#1c2b2a;--muted:#63736e;--line:#ddd6c4;--accent:#0e7c6b;--soft:#e0eee8}html[data-theme=night]{color-scheme:dark;--bg:#101716;--panel:#1b2927;--ink:#e6efeb;--muted:#a0b0aa;--line:#344640;--accent:#55c7ae;--soft:#213a34}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,sans-serif}header{position:sticky;top:0;background:var(--panel);border-bottom:1px solid var(--line);padding:12px 5%;display:flex;align-items:center;justify-content:space-between;z-index:3}button,input{font:inherit}button{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--panel);color:var(--ink);cursor:pointer}main{max-width:1250px;margin:auto;padding:24px}h1{font-size:clamp(24px,4vw,36px);line-height:1.15;margin:8px 0}h2{font-size:21px;line-height:1.25;margin:8px 0}h3{font-size:13px;margin:0;color:var(--accent)}p{margin:8px 0}.eyebrow,small,.muted{color:var(--muted);font-size:12px}.eyebrow{letter-spacing:.06em;font-weight:600}nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}nav a{color:var(--accent);padding:8px 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none}section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;scroll-margin-top:80px;margin:12px 0}.flow{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0;align-items:center}.flow span{background:var(--soft);border-radius:7px;padding:7px 10px;font-size:13px}.flow span:not(:last-child):after{content:" →";color:var(--accent)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pair>div{border-top:1px solid var(--line);padding-top:9px}details{border-top:1px solid var(--line);padding:9px 0}summary{cursor:pointer;font-weight:600;color:var(--accent)}label{display:inline-flex;align-items:center;gap:8px;min-height:44px}input{accent-color:var(--accent)}small{float:right;margin-top:12px}code{overflow-wrap:anywhere}pre{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:13px;line-height:1.5;margin:10px 0}aside{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--soft);margin:12px 0}.calc{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.calc label{display:block}.calc input{width:100%;max-width:180px}output{font-weight:700;color:var(--accent)}@media(max-width:600px){main{padding:14px}section{padding:15px}.pair{grid-template-columns:1fr}small{float:none;display:block;margin:0}nav a{flex:1;text-align:center}header{padding:10px 14px}}@media print{header{position:static}button,nav,label{display:none}section{break-inside:avoid}}
+</style>
+<style>.viz{margin:16px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.viz svg{display:block;width:100%;max-width:620px;height:auto;margin:auto;color:var(--ink)}.viz svg text{fill:currentColor;font-family:system-ui,sans-serif}.stats{display:flex;gap:24px;flex-wrap:wrap;justify-content:center;margin:10px 0}.stats strong{display:block;font-size:20px;color:var(--accent)}.stats span{font-size:12px;color:var(--muted)}.viz figcaption{font-size:12px;color:var(--muted);text-align:center}.calc input[type=range]{max-width:260px;width:100%}.calc select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);padding:8px;border-radius:6px}</style>
+<style>
+small{float:none;display:block;margin:0}.review{margin-top:4px}
+.meter{height:12px;background:var(--line);border-radius:8px;overflow:hidden;margin:0 auto 8px;max-width:500px}
+.meter span{display:block;height:100%;background:var(--accent)}
+.patch-grid{aspect-ratio:1;width:min(100%,220px);margin:0 auto 10px;border:1px solid var(--accent);
+background-image:linear-gradient(to right,var(--accent) 1px,transparent 1px),linear-gradient(to bottom,var(--accent) 1px,transparent 1px);background-color:var(--soft)}
+header b{padding-right:12px}header button{flex:none;min-height:44px}.calc label{font-size:.94rem}
+@media(max-width:600px){.calc{align-items:flex-start}.flow span{padding:5px 8px}.viz{margin-inline:0}header b{line-height:1.25}}
+</style>
+</head><body>
+<header><b>M4 · Multimodal AI Systems <span style="color:var(--accent)">/ Practical Reference</span></b>
+<button id="theme" type="button" aria-pressed="false">Night theme</button></header>
+<main><div class="eyebrow">MODULE 04 · QUICK REFERENCE</div>
+<h1>From images and audio to grounded outputs</h1><p>A practical review of vision, speech, modality fusion and production validation.</p>
+<p class="muted" id="progress" aria-live="polite">0/3 reviewed</p>
+<nav aria-label="Sections"><a href="#vision">Vision</a><a href="#audio">Audio</a><a href="#fusion">Fusion</a><a href="#playground">Playground</a><a href="#comparison">Comparison</a><a href="#project">Project</a></nav>
+<section id="vision"><h2>Vision Transformers, embeddings and VLMs</h2><p class="muted">Choose between retrieval and generation, then budget the patch and connector sequence.</p>
+<div class="flow"><span>Image</span><span>Patch encoder</span><span>Visual embeddings</span><span>Connector or similarity</span><span>Answer or rank</span></div>
+<div class="pair"><div><h3>Core concepts</h3><p>At 224×224 with 16×16 patches, a ViT makes 196 patches, or 197 states with a class token. A global vector supports image retrieval. Region or patch vectors retain spatial evidence for localization.</p></div><div><h3>Engineering implications</h3><p>CLIP contrasts matched images and texts in a shared space. A generative VLM conditions a decoder on visual features brought in through a projection, resampler or cross-attention. A similarity score cannot verify a chart value.</p></div></div>
+<h3>Worked Python example</h3><pre><code>size, patch = 224, 16
+tokens = (size // patch)**2 + 1
+print(&quot;ViT tokens:&quot;, tokens)
+print(&quot;dense score locations per head:&quot;, tokens**2)
+print(&quot;connector weights:&quot;, 1024 * 4096)</code></pre>
+<h3>Expected output</h3><pre><code>ViT tokens: 197
+dense score locations per head: 38809
+connector weights: 4194304</code></pre>
+<details><summary>Active recall</summary><p><b>Why can a vision-language model describe an invoice but miss its total?</b></p><p>A broad caption can rely on coarse semantics. Exact reading requires enough resolution, the right region, and verification of digits, units and layout.</p></details>
+<details><summary>Engineering checks</summary><p>Compare full-frame, tiled and OCR-assisted output on fine text. Audit image retrieval in the original embedding space with Recall@k and inspect false matches. Treat two-dimensional projections as diagnostic views.</p></details>
+<label class="review"><input type="checkbox" data-id="vision"> Reviewed</label></section>
+<section id="audio"><h2>Audio features, speech recognition and synthesis</h2><p class="muted">Trace which representation each speech stage needs.</p>
+<div class="flow"><span>Waveform</span><span>Frame and window</span><span>STFT or log-mel</span><span>Speech model</span><span>Transcript or waveform</span></div>
+<div class="pair"><div><h3>Core concepts</h3><p>16 kHz, 16-bit mono PCM uses 32,000 bytes/s. A 25 ms frame and a 10 ms hop at that rate contain 400 and 160 samples. Mel filterbanks summarize the power spectrum in perceptual bands.</p></div><div><h3>Engineering implications</h3><p>ASR maps acoustic frames to text. CTC merges repeats and removes blanks. Streaming models can revise partial transcripts. TTS maps text to pronunciation, timing and acoustic features, then synthesizes samples with a vocoder or integrated waveform decoder.</p></div></div>
+<h3>Worked Python example</h3><pre><code>rate, frame, hop = 16_000, 400, 160
+print(&quot;one-second unpadded frames:&quot;, 1 + (rate-frame)//hop)
+substitutions, deletions, insertions = 2, 1, 3
+print(f&quot;WER: {(substitutions+deletions+insertions)/20:.0%}&quot;)</code></pre>
+<h3>Expected output</h3><pre><code>one-second unpadded frames: 98
+WER: 30%</code></pre>
+<details><summary>Active recall</summary><p><b>What matters besides word error rate for a live speech assistant?</b></p><p>Time to first partial and stable text, named-entity accuracy, language and noise slices, diarization if needed, and timestamp accuracy. For synthesis check first-audio latency and intelligibility.</p></details>
+<details><summary>Engineering checks</summary><p>Validate channel count, resampling and timestamp policies before comparing models. Keep transcription, translation and item extraction separately testable.</p></details>
+<label class="review"><input type="checkbox" data-id="audio"> Reviewed</label></section>
+<section id="fusion"><h2>Fusion, alignment and adaptation</h2><p class="muted">Decide where modalities should meet and how to verify the result uses both.</p>
+<div class="flow"><span>Modality encoders</span><span>Pair and align</span><span>Fuse</span><span>Predict</span><span>Validate evidence</span></div>
+<div class="pair"><div><h3>Core concepts</h3><p>Early fusion combines tokens or features before a joint stack. Intermediate fusion allows interaction through mechanisms such as cross-attention. Late fusion combines independent predictions and is easier to operate with missing inputs.</p></div><div><h3>Engineering implications</h3><p>Train modality encoders and alignment before grounding and instruction tuning when the architecture calls for it. Use paired, shifted and missing-evidence fixtures. Connector tuning, LoRA and full fine-tuning address different capability gaps.</p></div></div>
+<h3>Worked Python example</h3><pre><code>text, image, text_weight = 0.8, 0.3, 0.6
+for visual in (image, None):
+    score = text if visual is None else (
+        text_weight*text + (1-text_weight)*visual
+    )
+    print(f&quot;combined score: {score:.2f}&quot;)
+print(&quot;rank-16 adapter:&quot;, 16 * (4096 + 1024))</code></pre>
+<h3>Expected output</h3><pre><code>combined score: 0.60
+combined score: 0.80
+rank-16 adapter: 81920</code></pre>
+<details><summary>Active recall</summary><p><b>How can you test whether a model uses the image or follows a common text prior?</b></p><p>Keep the wording fixed and replace the image with a counterexample that changes the correct answer. Also test absent and shuffled images, and score evidence use.</p></details>
+<details><summary>Engineering checks</summary><p>In a review pipeline, validate typed fields, retain evidence IDs, and deduplicate events before drafting an alert. In audio–visual tasks, align using timestamps and compare same-speaker mismatches to detect shortcuts.</p></details>
+<label class="review"><input type="checkbox" data-id="fusion"> Reviewed</label></section>
+<aside id="playground" aria-labelledby="playground-title"><h2 id="playground-title">Vision patch playground</h2>
+<p>Square image, padded on the right and bottom as needed, with one class token.</p>
+<div class="calc"><label>Image side (px) <output id="size-label" for="size"></output>
+<input id="size" type="range" min="128" max="768" step="16" value="224"></label>
+<label>Patch side (px) <select id="mode"><option>8</option><option selected>16</option><option>32</option></select></label></div>
+<p><output id="result" for="size mode" aria-live="polite"></output></p>
+<figure class="viz"><div class="patch-grid" id="meter" aria-hidden="true"></div><figcaption>The grid shows image patches. The class token is counted separately.</figcaption></figure></aside>
+<section id="comparison"><h2>Retrieval vs. generation</h2>
+<div class="pair"><div><h3>Retrieval</h3><p>Use independent encoders and an index to rank matching items. Evaluate recall by modality, then rerank or inspect source regions when visual details matter.</p></div><div><h3>Generation</h3><p>Use visual or audio features to condition the decoder. Evaluate factual support, localization, latency and behavior with missing or contradictory modalities.</p></div></div>
+<details><summary>When should a system use both?</summary><p>Retrieve a small set of candidate sources, then ask the generator to answer with evidence identifiers and independently check the cited region or transcript.</p></details></section>
+<section id="project"><div class="eyebrow">CODEBASE · <code>m4-customer-review-insights</code></div><h2>Project · Customer Review Insights Pipeline &amp; CLI</h2><p class="muted">Standalone LangChain LCEL + Groq + Jinja2 + Gradio codebase managed with <code>uv</code> (Python 3.12).</p><div class="pair"><div><h3>Module Mapping</h3><p><code>src/m4_reviews/pipeline.py</code> → Summarization, Sentiment &amp; Tone LCEL chains<br><code>src/m4_reviews/prompts.py</code> → Jinja2 response templates (positive/negative/neutral)<br><code>src/m4_reviews/storage.py</code> → Excel persistence (<code>artifacts/review_insights.xlsx</code>)<br><code>src/m4_reviews/alerts.py</code> → Optional SMTP email alerts for negative reviews</p></div><div><h3>How to Read the Output</h3><p>Each run prints summary, sentiment, tone, and drafted reply, and appends a row to Excel. CI tests (<code>tests/test_pipeline.py</code>) validate the full pipeline offline using <code>FakeListChatModel</code>.</p></div></div><h3>Setup &amp; Run Commands</h3><pre><code>uv sync
+export GROQ_API_KEY="your_groq_key"
+uv run python scripts/run_review_pipeline.py --config configs/review_pipeline.yaml
+uv run python scripts/launch_gradio.py --config configs/review_pipeline.yaml
+make lint &amp;&amp; make test</code></pre></section>
+</main>
+<script>const prefix = "m4-summary-";
+const $ = id => document.getElementById(id);
+const root = document.documentElement;
+const theme = $("theme");
+function saved(key) { try { return localStorage.getItem(key); } catch (error) { return null; } }
+function save(key, value) { try { localStorage.setItem(key, value); } catch (error) {} }
+function setTheme(value) {
+  root.dataset.theme = value;
+  theme.setAttribute("aria-pressed", String(value === "night"));
+}
+setTheme(saved(prefix + "theme") === "night" ? "night" : "paper");
+theme.onclick = () => {
+  const value = root.dataset.theme === "night" ? "paper" : "night";
+  setTheme(value);
+  save(prefix + "theme", value);
+};
+const checks = [...document.querySelectorAll("[data-id]")];
+function updateProgress() {
+  $("progress").textContent = checks.filter(check => check.checked).length + "/" + checks.length + " reviewed";
+}
+for (const check of checks) {
+  const key = prefix + check.dataset.id;
+  check.checked = saved(key) === "1";
+  check.onchange = () => { save(key, check.checked ? "1" : "0"); updateProgress(); };
+}
+updateProgress();
+const size = $("size"), mode = $("mode"), result = $("result"), meter = $("meter");
+function calculate() {
+  const value = size.valueAsNumber;
+  $("size-label").textContent = value.toLocaleString();
+  const width = Math.ceil(value / Number(mode.value));
+  const tokens = width**2 + 1;
+  result.textContent = width + " × " + width + " patches · " + tokens.toLocaleString() +
+    " tokens · " + (tokens**2).toLocaleString() + " dense score locations per head";
+  meter.style.backgroundSize = (100 / width) + "% " + (100 / width) + "%";
+}
+size.oninput = mode.onchange = calculate;
+calculate();</script>
+</body></html>

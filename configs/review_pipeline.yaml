@@ -1,0 +1,6 @@
+model: openai/gpt-oss-20b
+temperature: 0.0
+excel_path: artifacts/review_insights.xlsx
+send_email_alerts: false
+smtp_server: smtp.gmail.com
+smtp_port: 587
